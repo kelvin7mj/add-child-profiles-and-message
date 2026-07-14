@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="CritterCare private messaging for care-space owners and children."
+    />
+    <meta name="theme-color" content="#f4eedf" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>CritterCare — Private care conversations</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="CritterCare navigation">
+        <a class="brand" href="#main-content" aria-label="CritterCare home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img">
+              <path d="M12 26c-4-1-7-5-6-9 1-3 4-5 7-5 2 0 4 1 5 3 1-5 6-9 12-8 5 1 9 5 9 10 4 0 7 3 7 7 0 5-4 8-9 8H16c-2 0-3-2-4-6Z" />
+              <path d="M19 25c3-5 8-8 14-8M25 28c0-5 2-10 6-13" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>CritterCare</strong>
+            <small>care stays connected</small>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary navigation">
+          <a class="nav-item is-active" href="#main-content" aria-current="page">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1Z" /></svg>
+            </span>
+            Main
+          </a>
+          <button class="nav-item" id="openSafety" type="button">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6Z" /><path d="m9 12 2 2 4-5" /></svg>
+            </span>
+            Safety
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <button class="help-link" id="openReport" type="button">
+            <span aria-hidden="true">?</span>
+            Report a problem
+          </button>
+
+          <div class="account-card">
+            <span class="owner-avatar" aria-hidden="true">J</span>
+            <span>
+              <strong>Jamie</strong>
+              <small>Care-space owner</small>
+            </span>
+          </div>
+        </div>
+      </aside>
+
+      <main id="main-content" tabindex="-1">
+        <header class="topbar">
+          <div class="mobile-brand" aria-hidden="true">CritterCare</div>
+          <div class="preview-switch" role="group" aria-label="Preview account type">
+            <span>Preview</span>
+            <button class="preview-option is-active" data-mode="owner" type="button">Owner</button>
+            <button class="preview-option" data-mode="child" type="button">Child</button>
+          </div>
+        </header>
+
+        <section class="view owner-view" id="ownerView" aria-labelledby="ownerHeading">
+          <div class="page-heading owner-heading">
+            <div>
+              <p class="eyebrow">Tuesday’s care circle</p>
+              <h1 id="ownerHeading">Everyone is within reach.</h1>
+              <p class="heading-note">Private conversations with every child, gathered in one calm place.</p>
+            </div>
+            <button class="button button-primary" id="openInvite" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+              Invite a child
+            </button>
+          </div>
+
+          <section class="profile-garden" aria-labelledby="profileHeading">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">Your care circle</p>
+                <h2 id="profileHeading">Child profiles</h2>
+              </div>
+              <span class="profile-count" id="profileCount">4 profiles</span>
+            </div>
+            <div class="profile-list" id="profileList" role="list" aria-label="Choose a child conversation"></div>
+          </section>
+
+          <section class="conversation-area" aria-label="Selected private conversation">
+            <div class="conversation-intro">
+              <p class="section-kicker">Private thread</p>
+              <h2>One child.<br />One safe conversation.</h2>
+              <p>Children never see another child’s profile or messages.</p>
+              <div class="privacy-note">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2" /><rect x="5" y="10" width="14" height="11" rx="3" /><path d="M12 14v3" /></svg>
+                <span>Visible to Jamie and the selected child only.</span>
+              </div>
+            </div>
+
+            <div class="chat-panel" id="ownerChat">
+              <header class="chat-header">
+                <div class="chat-person" id="ownerChatPerson"></div>
+                <button class="icon-button" id="conversationInfo" type="button" aria-label="Conversation privacy information">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v6M12 7.5h.01" /></svg>
+                </button>
+              </header>
+
+              <div class="message-list" id="ownerMessages" aria-live="polite"></div>
+              <div class="typing-row" id="ownerTyping" hidden>
+                <span class="mini-avatar" id="typingAvatar" aria-hidden="true"></span>
+                <span class="typing-bubble" aria-label="Child is typing"><i></i><i></i><i></i></span>
+              </div>
+
+              <div class="quick-replies" aria-label="Quick replies">
+                <button type="button" data-reply="Thanks for telling me!">Thanks for telling me!</button>
+                <button type="button" data-reply="Great job caring for your critter.">Great job caring for your critter.</button>
+                <button type="button" data-reply="I can help with that.">I can help with that.</button>
+              </div>
+
+              <form class="message-form" id="ownerMessageForm" novalidate>
+                <label class="sr-only" for="ownerMessage">Message the selected child</label>
+                <textarea id="ownerMessage" rows="1" placeholder="Write a kind message…" maxlength="500"></textarea>
+                <button class="emoji-button" type="button" data-emoji-target="ownerMessage" aria-label="Add a heart">♡</button>
+                <button class="send-button" type="submit" aria-label="Send message">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 16 7-16 7 3-7Z" /><path d="M7 12h13" /></svg>
+                </button>
+                <p class="form-error" id="ownerMessageError" role="alert"></p>
+              </form>
+            </div>
+          </section>
+        </section>
+
+        <section class="view child-view" id="childView" aria-labelledby="childHeading" hidden>
+          <div class="child-layout">
+            <aside class="child-profile-panel" aria-label="Your profile">
+              <p class="eyebrow">My CritterCare</p>
+              <div class="solo-profile" aria-label="Mia's profile">
+                <span class="solo-avatar" aria-hidden="true">🦊</span>
+                <span class="online-pill"><i aria-hidden="true"></i> Online</span>
+                <h1 id="childHeading">Hi, Mia!</h1>
+                <p>This is your private place to talk with Jamie.</p>
+              </div>
+              <div class="child-privacy">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6Z" /><path d="m9 12 2 2 4-5" /></svg>
+                <p><strong>Just you and Jamie.</strong><br />Jamie can read messages you send here.</p>
+              </div>
+              <button class="button button-soft child-report" type="button">Report a problem</button>
+            </aside>
+
+            <section class="child-chat" aria-label="Private conversation with Jamie">
+              <header class="child-chat-header">
+                <div>
+                  <p class="section-kicker">Private Critter Mail</p>
+                  <h2>Talk with Jamie</h2>
+                </div>
+                <div class="owner-contact">
+                  <span class="owner-avatar" aria-hidden="true">J</span>
+                  <span><strong>Jamie</strong><small>Owner</small></span>
+                </div>
+              </header>
+
+              <div class="message-list child-message-list" id="childMessages" aria-live="polite"></div>
+
+              <div class="typing-pad">
+                <div class="pad-heading">
+                  <div>
+                    <p class="section-kicker">Typing pad</p>
+                    <h3>What would you like to say?</h3>
+                  </div>
+                  <span class="kindness-chip">Kind words only</span>
+                </div>
+
+                <div class="phrase-pad" aria-label="Helpful message starters">
+                  <button type="button" data-child-reply="Everything is okay!">Everything is okay!</button>
+                  <button type="button" data-child-reply="I need some help.">I need some help.</button>
+                  <button type="button" data-child-reply="I finished my care task.">I finished my care task.</button>
+                </div>
+
+                <form class="child-message-form" id="childMessageForm" novalidate>
+                  <label for="childMessage">Your message</label>
+                  <div class="child-input-row">
+                    <textarea id="childMessage" rows="3" placeholder="Type your message to Jamie…" maxlength="500"></textarea>
+                    <div class="pad-actions">
+                      <button type="button" class="pad-emoji" data-child-emoji="😊" aria-label="Add smiling face">😊</button>
+                      <button type="button" class="pad-emoji" data-child-emoji="🐾" aria-label="Add paw prints">🐾</button>
+                      <button class="button button-primary" type="submit">Send to Jamie</button>
+                    </div>
+                  </div>
+                  <p class="form-error" id="childMessageError" role="alert"></p>
+                </form>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="app-dialog" id="inviteDialog">
+      <form method="dialog" class="dialog-inner">
+        <button class="dialog-close" value="close" aria-label="Close invite dialog">×</button>
+        <span class="dialog-icon" aria-hidden="true">✦</span>
+        <p class="section-kicker">Private invitation</p>
+        <h2>Invite one child</h2>
+        <p>Share this one-time code with the child. It joins only this care space.</p>
+        <div class="invite-code-row">
+          <code id="inviteCode">MOSS-FOX-27</code>
+          <button class="button button-soft" id="copyInvite" type="button">Copy code</button>
+        </div>
+        <ul class="permission-list">
+          <li><span aria-hidden="true">✓</span> View their assigned care information</li>
+          <li><span aria-hidden="true">✓</span> Message the owner privately</li>
+          <li><span aria-hidden="true">–</span> Cannot edit care information</li>
+        </ul>
+        <button class="button button-primary dialog-done" value="close">Done</button>
+      </form>
+    </dialog>
+
+    <dialog class="app-dialog" id="reportDialog">
+      <form class="dialog-inner report-form" id="reportForm">
+        <button class="dialog-close" id="closeReport" type="button" aria-label="Close problem report">×</button>
+        <span class="dialog-icon report-icon" aria-hidden="true">?</span>
+        <p class="section-kicker">Help CritterCare improve</p>
+        <h2>Report a problem</h2>
+        <p>This report is prepared for <strong>help@crittercare.cc</strong>. Do not include private information about a child.</p>
+
+        <label for="problemType">What happened?</label>
+        <select id="problemType" required>
+          <option value="">Choose a problem</option>
+          <option>Something looks strange</option>
+          <option>A button does not work</option>
+          <option>I found a safety problem</option>
+          <option>Something else</option>
+        </select>
+
+        <label for="problemDetails">Tell us a little more</label>
+        <textarea id="problemDetails" rows="4" maxlength="800" placeholder="What did you expect to happen?"></textarea>
+        <p class="form-error" id="reportError" role="alert"></p>
+
+        <div class="dialog-actions">
+          <button class="button button-quiet" id="keepUsingApp" type="button">Keep using CritterCare</button>
+          <button class="button button-primary" type="submit">Prepare email</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
